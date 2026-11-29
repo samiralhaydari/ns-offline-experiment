@@ -1,0 +1,16 @@
+Ninja Sage Offline - Windows test build
+
+Extract the entire ZIP. Open the Ninja-Sage-Offline folder and run NSCUSTOM.exe.
+The AIR runtime, patched SWF, and game assets are included. The game does not
+need a server. This test build uses the upstream 32-bit Windows launcher.
+
+Offline test: disconnect the network, create a character, win a regular
+mission, then exit and relaunch to check that XP and gold persisted.
+
+FFDec compilation and archive contents were verified. Windows launch and
+graphical combat still need testing. The upstream AIR launcher and signing
+metadata are included as supplied. If AIR reports a signing or launch error,
+record its exact text.
+
+Patch source: https://github.com/samiralhaydari/ns-offline-experiment/tree/1840aaf0205677280988336103cf0c6d1bb20eb3
+Pinned upstream: https://github.com/pseudownload/Ninja-Saga-Private-Server/tree/ecf9012d885d1c89fd5f42791eed4f37f90f2edd
