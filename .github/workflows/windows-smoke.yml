@@ -1,0 +1,46 @@
+name: Offline Windows smoke test
+on:
+  push:
+    branches: [windows-offline-qa]
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Stage the test build
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/samiralhaydari/ns-offline-experiment/archive/refs/heads/windows-test-1.zip'
+          curl.exe --fail --location --retry 2 $url --output client.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Build download failed.' }
+          tar.exe -xf client.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Build extraction failed.' }
+      - name: Launch the client offline
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $directory = (Resolve-Path 'ns-offline-experiment-windows-test-1/Ninja-Sage-Offline').Path
+          $exe = Join-Path $directory 'NSCUSTOM.exe'
+          New-NetFirewallRule -DisplayName 'Offline AIR smoke test' -Direction Outbound -Program $exe -Action Block | Out-Null
+          $process = Start-Process -FilePath $exe -WorkingDirectory $directory -PassThru
+          Start-Sleep -Seconds 15
+          $process.Refresh()
+          if ($process.HasExited) { throw "AIR launcher exited with code $($process.ExitCode)." }
+          $process | Format-List Id,MainWindowTitle,MainWindowHandle,Responding
+          $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $frame = [System.Drawing.Bitmap]::new($screen.Width, $screen.Height)
+          $capture = [System.Drawing.Graphics]::FromImage($frame)
+          $capture.CopyFromScreen($screen.Location, [System.Drawing.Point]::Empty, $screen.Size)
+          $frame.Save((Join-Path $PWD 'window.png'), [System.Drawing.Imaging.ImageFormat]::Png)
+          $capture.Dispose()
+          $frame.Dispose()
+          Stop-Process -Id $process.Id
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-window
+          path: window.png
+          retention-days: 1
