@@ -68,39 +68,30 @@ New-Item -ItemType Directory -Path frames -Force | Out-Null
 $exe = Join-Path $Directory 'NSCUSTOM.exe'
 New-NetFirewallRule -DisplayName 'Block offline game outbound traffic' -Direction Outbound -Program $exe -Action Block | Out-Null
 try {
+  Copy-Item -LiteralPath (Join-Path $PWD 'play-fix.swf') -Destination (Join-Path $Directory 'NinjaSage.swf') -Force
   Start-Game
-  Save-GameFrame '01-baseline-selection'
   Click-Game .455 .348
-  Save-GameFrame '02-character-editor'
   Click-Game .452 .291
   [System.Windows.Forms.SendKeys]::SendWait('OfflineQA')
   Click-Game .767 .829
+  Start-Sleep -Seconds 1
+  Click-Game .455 .33
+  Click-Game .847 .840
   Start-Sleep -Seconds 2
-  Save-GameFrame '03-after-create'
-  Click-Game .455 .33
-  Save-GameFrame '04-character-selected'
-  Click-Game .847 .840
-  Start-Sleep -Seconds 3
-  Save-GameFrame '05-baseline-after-play'
-  Stop-Game
-  Copy-Item -LiteralPath (Join-Path $PWD 'play-fix.swf') -Destination (Join-Path $Directory 'NinjaSage.swf') -Force
-  Start-Game
-  Save-GameFrame '06-restored-character'
-  Click-Game .455 .33
-  Click-Game .847 .840
-  Start-Sleep -Seconds 3
-  Save-GameFrame '07-patched-after-play'
+  Save-GameFrame '01-village'
   Click-Game .145 .44
-  Start-Sleep -Seconds 3
-  Save-GameFrame '08-patched-mission-room'
+  Start-Sleep -Seconds 2
   Click-Game .727 .818
   Start-Sleep -Seconds 2
-  Save-GameFrame '09-grade-c-list'
   Click-Game .741 .324
-  Save-GameFrame '10-first-mission-detail'
   Click-Game .913 .771
-  Start-Sleep -Seconds 5
-  Save-GameFrame '11-mission-start'
+  Start-Sleep -Seconds 8
+  Save-GameFrame '02-first-mission'
+  Click-Game .50 .82
+  Start-Sleep -Seconds 1
+  Click-Game .50 .82
+  Start-Sleep -Seconds 2
+  Save-GameFrame '03-combat-ready'
 } finally {
   Stop-Game
 }
