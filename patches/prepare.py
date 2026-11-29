@@ -27,9 +27,15 @@ def block(declaration, body):
     return lambda text: replace_method(text, declaration, body)
 
 def hide_after(pattern, names):
-    return line(pattern, pattern + "\n" + "\n".join(
-        f"         this.{name}.visible = false;" for name in names
-    ))
+    buttons = ",".join(f"this.{name}" for name in names)
+    return line(pattern, pattern + f'''
+         for each(var offlineButton:* in [{buttons}])
+         {{
+            if(offlineButton != null)
+            {{
+               offlineButton.visible = false;
+            }}
+         }}''')
 
 def remove_browser_links(text):
     return re.sub(r"navigateToURL\(new URLRequest\([^\n]*\)\);", "return;", text)
@@ -68,6 +74,9 @@ def prepare(as_root, pcode_root, output):
                  '         Character.sessionkey = "local";\n'
                  '         Character.hide_event = [];\n'
                  '         Character.features = [];\n'
+                 '         Character.clan_season_number = "";\n'
+                 '         Character.crew_season_number = "";\n'
+                 '         Character.sw_season_number = "";\n'
                  '         this.main.loadPanel("Panels.CharacterSelect");'),
         ],
         "Storage.StorageLoader": [
@@ -95,6 +104,28 @@ def prepare(as_root, pcode_root, output):
         "Panels.CharacterSelect": [
             lambda text: text.replace('this.txt_account.text = "Premium User";', 'this.txt_account.text = "Local Profile";'),
             block("internal function logOut(", "         flash.desktop.NativeApplication.nativeApplication.exit();"),
+            block("internal function playGame(", '''         var game:* = this.main;
+         var enterVillage:Function = this.getLoginResponse;
+         game.loading(true);
+         game.amf_manager.service("SystemLogin.getCharacterData",[Character.char_id,Character.sessionkey],
+            function(response:Object):void
+            {
+               if(response == null || response.status != 1)
+               {
+                  game.loading(false);
+                  game.giveMessage(response != null && response.error ? String(response.error) : "Unable to load the local character.");
+                  return;
+               }
+               try
+               {
+                  enterVillage(response);
+               }
+               catch(error:Error)
+               {
+                  trace("Unable to enter the Village: " + error.getStackTrace());
+                  game.giveMessage("Unable to enter the Village: " + error.message);
+               }
+            });'''),
         ],
         "Panels.CharacterCreate": [
             block("internal function regResponse(", '''         this.main.loading(false);

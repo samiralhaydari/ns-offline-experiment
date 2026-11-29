@@ -2,6 +2,12 @@
 
 This FFDec patch adapts the pinned [Ninja Sage custom AIR client](https://github.com/pseudownload/Ninja-Saga-Private-Server/tree/ecf9012d885d1c89fd5f42791eed4f37f90f2edd). The patch uses the existing combat engine and adds local character saves, regular mission rewards and progression, skill purchases, item trading, and equipment. It opens local character selection and loads bundled game data. The patched flow requires no server.
 
+## Existing Windows test build
+
+[Download the Play button fix](https://github.com/samiralhaydari/ns-offline-experiment/archive/refs/heads/windows-play-fix.zip).
+Close the game and replace the copy of `NinjaSage.swf` beside `NSCUSTOM.exe`. The local save stays in AIR storage.
+On a Windows runner, the same saved character passed Play, reached the Village, and opened the Mission Room with the game blocked from outbound network access.
+
 ## Build on Windows
 
 1. Download this repository through **Code → Download ZIP** and extract it.
@@ -14,7 +20,7 @@ This FFDec patch adapts the pinned [Ninja Sage custom AIR client](https://github
 
    The first build downloads FFDec 26.6.0 and the pinned upstream archive, approximately 610 MB. It verifies the original SWF's SHA-256 before patching. The finished client is staged in `dist/client`. Keep the entire folder together.
 
-4. Try `dist/client/NSCUSTOM.exe` with networking disabled. This is the upstream launcher staged with the modified SWF. Windows launch and graphical combat have yet to be verified, and the upstream signing metadata may need to be regenerated.
+4. Try `dist/client/NSCUSTOM.exe` with networking disabled. This is the upstream launcher staged with the modified SWF. Windows launch, the Play transition, and Mission Room entry were verified. A complete battle and reward cycle remain unverified.
 
 To create a fresh signed Windows bundle, install an AIR SDK that supports namespace 51.1 and supply a PKCS#12 signing certificate. ADT prompts for its password.
 
