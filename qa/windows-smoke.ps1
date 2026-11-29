@@ -74,12 +74,12 @@ try {
   Save-GameFrame '02-character-editor'
   Click-Game .452 .291
   [System.Windows.Forms.SendKeys]::SendWait('OfflineQA')
-  Click-Game .70 .792
+  Click-Game .767 .829
   Start-Sleep -Seconds 2
   Save-GameFrame '03-after-create'
   Click-Game .455 .33
   Save-GameFrame '04-character-selected'
-  Click-Game .789 .811
+  Click-Game .847 .840
   Start-Sleep -Seconds 3
   Save-GameFrame '05-baseline-after-play'
   Stop-Game
@@ -87,7 +87,7 @@ try {
   Start-Game
   Save-GameFrame '06-restored-character'
   Click-Game .455 .33
-  Click-Game .789 .811
+  Click-Game .847 .840
   Start-Sleep -Seconds 3
   Save-GameFrame '07-patched-after-play'
   Click-Game .145 .44
