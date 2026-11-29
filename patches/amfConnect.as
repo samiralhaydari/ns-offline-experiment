@@ -57,6 +57,8 @@ package amf
                return this.listCharacters();
             case "SystemLogin.getCharacterData":
                return this.characterData(int(args[0]));
+            case "CharacterService.getInfo":
+               return this.characterData(int(args[2]));
             case "CharacterService.characterRegister":
                return this.createCharacter(args[0]);
             case "CharacterService.deleteCharacter":
@@ -229,6 +231,7 @@ package amf
       {
          var entry:Object = this.findCharacter(this.readSave(),id);
          var detail:Object = entry.summary;
+         detail.character_id = id;
          detail.character_class = 0;
          detail.character_senjutsu = 0;
          detail.character_ss = entry.ss;
