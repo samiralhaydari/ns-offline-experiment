@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://ns.adobe.com/air/application/51.1">
+  <id>id.ninjasage.offline</id>
+  <versionNumber>0.55.1</versionNumber>
+  <filename>NinjaSageOffline</filename>
+  <name>Ninja Sage Offline</name>
+  <initialWindow>
+    <content>NinjaSage.swf</content>
+    <systemChrome>standard</systemChrome>
+    <transparent>false</transparent>
+    <visible>true</visible>
+    <renderMode>auto</renderMode>
+    <width>1280</width>
+    <height>720</height>
+  </initialWindow>
+  <supportedProfiles>desktop extendedDesktop</supportedProfiles>
+  <allowBrowserInvocation>false</allowBrowserInvocation>
+</application>
