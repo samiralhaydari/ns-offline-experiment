@@ -93,6 +93,14 @@ try {
   Click-Game .145 .44
   Start-Sleep -Seconds 3
   Save-GameFrame '08-patched-mission-room'
+  Click-Game .727 .818
+  Start-Sleep -Seconds 2
+  Save-GameFrame '09-grade-c-list'
+  Click-Game .741 .324
+  Save-GameFrame '10-first-mission-detail'
+  Click-Game .913 .771
+  Start-Sleep -Seconds 5
+  Save-GameFrame '11-mission-start'
 } finally {
   Stop-Game
 }
